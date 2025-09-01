@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  {%for author in authors%}
+    <a href="{% url 'author_detail' author.pk %}">{{author.name}}</a>
+    {% comment %} {{author.name}} {% endcomment %}
+    <br>
+  {%endfor%}
+{% endblock  %}

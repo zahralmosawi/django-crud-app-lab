@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes</title>
+</head>
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+        Welcom, {{user.username}}  ||
+        <a href="{% url 'quote-create' %}">New Quote </a> ||
+        <a href="{% url 'author-create' %}">New Author </a>  ||
+        <form action="/auth/logout/" method="post"> 
+            {% csrf_token %}
+            <button>Logout</button>
+        </form>
+        {% else %}
+        {% endif %}
+        <a href="{% url 'quotes-list'%}">Quotes </a> ||
+        <a href="{% url 'authors-list' %}">Authors </a> 
+        <hr>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

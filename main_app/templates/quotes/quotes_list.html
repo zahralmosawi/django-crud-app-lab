@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+  {%for quote in quotes%}
+    <a href="{% url 'quote_detail' quote.pk %}">{{quote.text}}</a>
+    <br>
+  {%endfor%}
+{% endblock  %}

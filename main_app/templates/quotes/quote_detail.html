@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+   <h1>Quote Details</h1>
+   {{ quote.text }}
+   <p>Author: {{quote.author}}</p>
+
+   <form action="{% url 'quote_delete' quote.pk %}" method='post'>
+        {% csrf_token %}
+        <button>Delete</button>
+   </form>
+
+{% endblock  %}

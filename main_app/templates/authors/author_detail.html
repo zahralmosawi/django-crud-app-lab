@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+   <h1>Author Details</h1>
+   {{ author.name }}
+   <p>is famous: {{author.is_famous}}</p>
+
+   <form action="{% url 'author_delete' author.pk %}" method='post'>
+        {% csrf_token %}
+        <button>Delete</button>
+   </form>
+
+{% endblock  %}
